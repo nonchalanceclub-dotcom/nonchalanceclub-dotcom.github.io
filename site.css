@@ -678,3 +678,11 @@ html, body { overflow-x: clip; }
 .menu-open .annonce { z-index: 0; }
 .menu-open .hd-wrap { position: fixed; top: 0; left: 0; right: 0; }
 .menu-open .hd { transform: none; }
+/* photos de l'accueil : glissement lié au défilement, calculé par le navigateur (fluide aussi sur téléphone) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strip { view-timeline-name: --strip; }
+    .fl { animation: fl-glisse linear both; animation-timeline: --strip; }
+    @keyframes fl-glisse { from { transform: translate3d(0, var(--sp, 0px), 0); } to { transform: translate3d(0, calc(-1 * var(--sp, 0px)), 0); } }
+  }
+}

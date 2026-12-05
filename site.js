@@ -81,7 +81,11 @@
   /* accueil : bandes de photos des membres ; chaque photo glisse doucement de haut en bas à sa vitesse au défilement */
   const fls = $$('.fl');
   /* seulement à la souris : sur écran tactile le défilement va plus vite que le calcul et les photos tremblent */
-  if (fls.length && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  fls.forEach((f) => f.style.setProperty('--sp', (+f.dataset.speed * 50).toFixed(1) + 'px'));
+  /* navigateurs récents (dont Safari iOS 26) : le mouvement est fait en CSS, lié au défilement par le navigateur (.fl dans site.css), sans aucun tremblement.
+     Sinon, calcul au défilement, seulement à la souris (sur écran tactile il tremblait). */
+  const cssScroll = window.CSS && CSS.supports('animation-timeline: view()');
+  if (fls.length && !cssScroll && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const move = () => {
       fls.forEach((f) => {
         const r = f.parentElement.getBoundingClientRect();
