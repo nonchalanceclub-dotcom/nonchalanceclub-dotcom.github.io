@@ -693,3 +693,11 @@ a.pod-card:hover { background: var(--blue); color: #fff; }
 a.pod-card:hover h3, a.pod-card:hover .mono { color: #fff; }
 a.pod-card:hover .mono { opacity: .85; }
 .pod[id] { scroll-margin-top: 130px; }   /* arrivée par l'ancre : l'épisode n'est pas caché sous le menu */
+/* pied de page sur petit écran (iPhone SE) : « Le Club » et « Écrire » sur toute la largeur, rien ne déborde */
+.ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ft-grid a { overflow-wrap: anywhere; }
+.ft-legal > * { min-width: 0; }
+@media (max-width: 899px) { .ft-grid > div:first-child, .ft-grid > div:last-child { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .ft-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+/* textes longs (adresses courriel, liens) : coupés au besoin plutôt que de déborder sur petit écran */
+.prose { min-width: 0; overflow-wrap: anywhere; }
