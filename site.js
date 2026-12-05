@@ -131,7 +131,7 @@
     if (!f.getAttribute('action')) { b.textContent = 'Inscriptions bientôt ouvertes'; return; }
     b.disabled = true; b.textContent = 'Envoi…';
     try {
-      await fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' });
+      await fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)), mode: 'no-cors' });
       b.textContent = 'Merci, à très vite !';
       f.querySelectorAll('input:not([type=hidden])').forEach((i) => { i.value = ''; });
     } catch (err) {
