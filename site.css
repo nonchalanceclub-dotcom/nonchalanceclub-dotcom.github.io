@@ -674,3 +674,7 @@ html, body { overflow-x: clip; }
    l'enveloppe, de hauteur nulle, suit le bandeau d'annonce puis se colle en haut de l'écran */
 .hd-wrap { position: sticky; top: 0; z-index: 50; height: 0; }
 .hd-wrap .hd { position: absolute; top: 10px; }
+/* menu ouvert sur téléphone : le bandeau d'annonce passe sous le menu bleu et l'en-tête remonte en haut de l'écran */
+.menu-open .annonce { z-index: 0; }
+.menu-open .hd-wrap { position: fixed; top: 0; left: 0; right: 0; }
+.menu-open .hd { transform: none; }
