@@ -686,3 +686,10 @@ html, body { overflow-x: clip; }
     @keyframes fl-glisse { from { transform: translate3d(0, var(--sp, 0px), 0); } to { transform: translate3d(0, calc(-1 * var(--sp, 0px)), 0); } }
   }
 }
+/* accueil : tuiles de balados = liens vers l'épisode sur la page Balados, bleues au survol comme les autres */
+a.pod-card { cursor: pointer; color: var(--ink); transition: background-color .45s var(--ease), color .45s var(--ease); }
+a.pod-card h3, a.pod-card .mono { transition: color .45s var(--ease); }
+a.pod-card:hover { background: var(--blue); color: #fff; }
+a.pod-card:hover h3, a.pod-card:hover .mono { color: #fff; }
+a.pod-card:hover .mono { opacity: .85; }
+.pod[id] { scroll-margin-top: 130px; }   /* arrivée par l'ancre : l'épisode n'est pas caché sous le menu */
