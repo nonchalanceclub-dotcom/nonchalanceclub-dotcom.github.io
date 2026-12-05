@@ -41,12 +41,11 @@
   /* en-tête : se cache en descendant, revient en remontant */
   const hd = document.querySelector('.hd');
   /* bandeau d'annonce : le menu se pose dessous, puis remonte en haut quand le bandeau sort de l'écran */
-  const ann = document.querySelector('.annonce');
-  const place = () => { if (ann) hd.style.setProperty('--hd-top', Math.max(10, ann.getBoundingClientRect().bottom + 10) + 'px'); };
-  place(); addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
+  /* (la place sous le bandeau est gérée en CSS par .hd-wrap, collé par le navigateur) */
   let lastY = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY;
+    if (Math.abs(y - lastY) < 8) return; /* ignore les petits rebonds du défilement sur téléphone */
     hd.classList.toggle('is-hidden', y > 200 && y > lastY && !document.body.classList.contains('menu-open'));
     lastY = y;
   }, { passive: true });
@@ -81,7 +80,8 @@
 
   /* accueil : bandes de photos des membres ; chaque photo glisse doucement de haut en bas à sa vitesse au défilement */
   const fls = $$('.fl');
-  if (fls.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  /* seulement à la souris : sur écran tactile le défilement va plus vite que le calcul et les photos tremblent */
+  if (fls.length && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const move = () => {
       fls.forEach((f) => {
         const r = f.parentElement.getBoundingClientRect();
@@ -90,7 +90,8 @@
         f.style.transform = `translate3d(0, ${(p * +f.dataset.speed * 50).toFixed(1)}px, 0)`;
       });
     };
-    move(); addEventListener('scroll', move, { passive: true }); addEventListener('resize', move);
+    let tick = 0; const ask = () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; move(); }); };
+    move(); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
   }
 
   /* balados : la vidéo YouTube ne se charge qu'au clic */

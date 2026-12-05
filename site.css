@@ -548,7 +548,6 @@ main:has(> .join:last-child) + .ft { margin: clamp(60px, 8vw, 120px) var(--g) 0;
 .annonce strong { font-size: 22px; font-weight: 700; color: #fff; padding-top: .15em; }
 .annonce-cta { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--blue); font-weight: 700; font-size: 14px; text-box: trim-both cap alphabetic; transition: background-color .35s var(--ease), color .35s var(--ease); }
 .annonce:hover .annonce-cta { background: var(--ink); color: #fff; }
-.hd { top: var(--hd-top, 10px); }
 main { padding-top: 84px; }
 
 /* tuiles : le fondu bleu du survol ne doit pas écraser l’apparition (fondu + montée), on garde les deux */
@@ -670,3 +669,8 @@ html, body { overflow-x: clip; }
 .gal:hover { background: var(--blue); color: #fff; }
 .gal:hover h3 { color: #fff; }
 .gal:hover .mono { color: rgba(255,255,255,.8); }
+
+/* en-tête collé par le navigateur (pas de calcul au défilement, donc aucun tremblement sur téléphone) :
+   l'enveloppe, de hauteur nulle, suit le bandeau d'annonce puis se colle en haut de l'écran */
+.hd-wrap { position: sticky; top: 0; z-index: 50; height: 0; }
+.hd-wrap .hd { position: absolute; top: 10px; }
