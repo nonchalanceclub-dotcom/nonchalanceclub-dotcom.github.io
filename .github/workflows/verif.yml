@@ -1,0 +1,16 @@
+# Chaque matin, GitHub vérifie que le site du Club Nonchalance va bien.
+# S'il y a un problème, la tâche échoue et GitHub envoie un courriel au propriétaire du dépôt.
+name: Vérification du site
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 7 h à Montréal (12 h UTC, 8 h en été)
+  workflow_dispatch: {}     # bouton « Run workflow » pour la lancer à la main
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 .github/verif_site.py https://clubnonchalance.com
